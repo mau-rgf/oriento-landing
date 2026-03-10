@@ -1,0 +1,1821 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Remove outline de focus de TODOS os elementos */
+*:focus,
+*:focus-visible,
+*:focus-within {
+  outline: none !important;
+}
+
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Oriento Landing - Dark Navy Palette */
+    --oriento-navy-950: 222 47% 7%;
+    --oriento-navy-900: 222 47% 11%;
+    --oriento-navy-800: 222 44% 16%;
+    --oriento-navy-700: 222 40% 24%;
+    --oriento-light-bg: 220 14% 96%;
+
+    /* Dental Studio Brand Colors - Wine/Burgundy from logo */
+    --brand-wine: 330 35% 45%;
+    --brand-wine-light: 330 25% 65%;
+    --brand-wine-dark: 330 45% 35%;
+    --brand-wine-tab: 326 36% 45%;
+    
+    /* Neutral Grays */
+    --neutral-50: 0 0% 98%;
+    --neutral-100: 0 0% 96%;
+    --neutral-200: 0 0% 92%;
+    --neutral-300: 0 0% 88%;
+    --neutral-400: 0 0% 70%;
+    --neutral-500: 0 0% 50%;
+    --neutral-600: 0 0% 40%;
+    --neutral-700: 0 0% 30%;
+    --neutral-800: 0 0% 20%;
+    --neutral-900: 0 0% 10%;
+
+    /* Theme Variables */
+    --background: 0 0% 100%;
+    --foreground: var(--neutral-900);
+
+    --card: 0 0% 100%;
+    --card-foreground: var(--neutral-900);
+
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--neutral-900);
+
+    --primary: var(--brand-wine);
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: var(--neutral-100);
+    --secondary-foreground: var(--neutral-900);
+
+    --muted: var(--neutral-100);
+    --muted-foreground: var(--neutral-600);
+
+    --accent: var(--neutral-50);
+    --accent-foreground: var(--neutral-900);
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: var(--neutral-200);
+    --input: var(--neutral-200);
+    --ring: var(--brand-wine);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Custom Sidebar Variables */
+    --gradient-sidebar: linear-gradient(180deg, hsl(330, 35%, 45%) 0%, hsl(330, 45%, 35%) 100%);
+    --sidebar-text: 0 0% 95%;
+    --sidebar-hover-text: 0 0% 100%;
+    --sidebar-icon: 0 0% 90%;
+    --active-accent: 0 0% 100%;
+    --gradient-active-expanded: linear-gradient(90deg, hsl(330, 45%, 55%) 0%, hsl(330, 40%, 50%) 100%);
+    --sidebar-hover-bg: 330 35% 55%;
+    --sidebar-divider: 330 30% 60%;
+    --sidebar-toggle-hover: 330 35% 55%;
+    --sidebar-toggle-active: 330 40% 50%;
+    --shadow-active-collapsed: 0 2px 8px rgba(0, 0, 0, 0.25);
+    --gradient-logo: linear-gradient(135deg, #FB575D 0%, #BF54B4 40%, #A453DC 70%, #9052F9 100%);
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* ========================================
+     DUAL-DESIGN SYSTEM: Oriento Pro
+     ======================================== */
+
+  /* Oriento Pro - Modo Noite (padrão) */
+  body[data-design="oriento-pro"][data-theme="night"] {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 11%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 11%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 263 90% 66%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 17%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 56%;
+
+    --accent: 0 0% 17%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 23%;
+    --input: 0 0% 23%;
+    --ring: 270 91% 65%;
+
+    /* Gradiente Oriento Pro */
+    --oriento-gradient-start: #A78BFA;
+    --oriento-gradient-mid: #8B5CF6;
+    --oriento-gradient-end: #7C3AED;
+  }
+
+  /* Oriento Pro - Modo Dia */
+  body[data-design="oriento-pro"][data-theme="day"] {
+    --background: 0 0% 96%;
+    --foreground: 0 0% 7%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+
+    --primary: 263 90% 66%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 7%;
+
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 53%;
+
+    --accent: 0 0% 94%;
+    --accent-foreground: 0 0% 7%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 270 91% 65%;
+
+    /* Gradiente Oriento Pro */
+    --oriento-gradient-start: #A78BFA;
+    --oriento-gradient-mid: #8B5CF6;
+    --oriento-gradient-end: #7C3AED;
+  }
+
+  /* Esconder elementos do design dental-studio quando em oriento-pro */
+  body[data-design="oriento-pro"] .dental-studio-only {
+    display: none !important;
+  }
+
+  /* Esconder elementos do design oriento-pro quando em dental-studio */
+  body[data-design="dental-studio"] .oriento-pro-only {
+    display: none !important;
+  }
+}
+
+@layer base {
+  /* Remove focus rings globally */
+  *:focus-visible {
+    outline: none !important;
+  }
+
+  /* Reset Tailwind ring shadows */
+  [class*="focus-visible:ring"],
+  [class*="focus:ring"] {
+    --tw-ring-shadow: 0 0 #0000 !important;
+    --tw-ring-offset-shadow: 0 0 #0000 !important;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  /* Remove qualquer borda/outline/box-shadow de elementos marcados explicitamente.
+     (Usado para evitar “borda” ao clicar em gráficos/sparklines com Radix/Recharts.) */
+  .no-ui-border,
+  .no-ui-border:focus,
+  .no-ui-border:focus-visible,
+  .no-ui-border[data-state],
+  .no-ui-border[data-state="open"],
+  .no-ui-border[data-state="closed"] {
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  .no-ui-border *,
+  .no-ui-border *:focus,
+  .no-ui-border *:focus-visible {
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* App interno - layout fixo */
+  html:not(.public-page),
+  html:not(.public-page) body {
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+  }
+  html:not(.public-page) #root {
+    height: 100%;
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Smooth scroll: somente app interno (evita conflito com wheel scroll em paginas publicas) */
+  html:not(.public-page) {
+    scroll-behavior: smooth;
+  }
+
+  /* Mobile viewport fix */
+  @supports (height: 100dvh) {
+    html:not(.public-page),
+    html:not(.public-page) body,
+    html:not(.public-page) #root {
+      height: 100dvh;
+      min-height: 100dvh;
+    }
+  }
+  html.public-page::-webkit-scrollbar {
+    width: 8px;
+  }
+  html.public-page::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  html.public-page::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--brand-wine) / 0.4);
+    border-radius: 4px;
+  }
+  html.public-page::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--brand-wine) / 0.6);
+  }
+
+  /* Emoji font support */
+  .emoji-font {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Android Emoji", "Twemoji Mozilla", "EmojiOne Color", "Segoe UI Symbol", system-ui, sans-serif;
+  }
+
+  /* Custom utilities */
+  .bg-gradient-logo {
+    background: var(--gradient-logo);
+  }
+  
+  .text-brand-wine {
+    color: hsl(var(--brand-wine));
+  }
+  
+  .bg-brand-wine {
+    background-color: hsl(var(--brand-wine));
+  }
+  
+  .border-brand-wine {
+    border-color: hsl(var(--brand-wine));
+  }
+  
+  .hover\:bg-brand-wine-dark:hover {
+    background-color: hsl(var(--brand-wine-dark));
+  }
+  
+  .text-neutral-600 {
+    color: hsl(var(--neutral-600));
+  }
+  
+  .text-neutral-700 {
+    color: hsl(var(--neutral-700));
+  }
+  
+  .text-neutral-800 {
+    color: hsl(var(--neutral-800));
+  }
+  
+  .bg-neutral-50 {
+    background-color: hsl(var(--neutral-50));
+  }
+
+  /* Custom button styles */
+  .btn-wine {
+    @apply bg-brand-wine hover:bg-brand-wine-dark text-white;
+  }
+
+  /* ============================================================================
+     TOUCH OPTIMIZATION - iPad/Tablet/Mobile
+     ============================================================================ */
+
+  /* Touch target mínimo de 44x44px (Apple HIG) */
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Converte hover para active em touch devices */
+  @media (hover: none) and (pointer: coarse) {
+    /* Remove hover effects e usa active */
+    .hover\:bg-muted:hover {
+      background-color: transparent;
+    }
+    .hover\:bg-muted:active {
+      background-color: hsl(var(--muted));
+    }
+
+    .hover\:bg-muted\/50:hover {
+      background-color: transparent;
+    }
+    .hover\:bg-muted\/50:active {
+      background-color: hsl(var(--muted) / 0.5);
+    }
+
+    .hover\:bg-accent:hover {
+      background-color: transparent;
+    }
+    .hover\:bg-accent:active {
+      background-color: hsl(var(--accent));
+    }
+
+    /* Botões com feedback visual imediato */
+    button:active,
+    [role="button"]:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    /* Remove delay de 300ms em links/botões */
+    a, button, [role="button"], input, select, textarea {
+      touch-action: manipulation;
+    }
+
+    /* Previne zoom acidental em inputs */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+
+    /* Melhora scroll em listas */
+    .overflow-y-auto,
+    .overflow-x-auto,
+    [class*="ScrollArea"] {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+  }
+
+  /* Classe para aplicar estilos touch manualmente */
+  .touch-device {
+    /* Botões maiores */
+    --button-min-size: 44px;
+    --icon-button-size: 44px;
+
+    /* Espaçamentos maiores */
+    --touch-padding: 12px;
+    --touch-gap: 12px;
+  }
+
+  .touch-device button:not(.no-touch-style),
+  .touch-device [role="button"]:not(.no-touch-style) {
+    min-height: 44px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .touch-device .touch-list-item {
+    min-height: 56px;
+    padding: 12px 16px;
+  }
+
+  /* Feedback visual para touch */
+  .touch-feedback {
+    transition: transform 0.1s ease, opacity 0.1s ease;
+  }
+  .touch-feedback:active {
+    transform: scale(0.97);
+    opacity: 0.85;
+  }
+
+  /* Breathing animation - fade respiratório minimalista */
+  @keyframes breathing {
+    0%, 100% { 
+      opacity: 0.4;
+    }
+    50% { 
+      opacity: 0.7;
+    }
+  }
+
+  .animate-breathing {
+    animation: breathing 2.5s ease-in-out infinite;
+  }
+
+  /* Bubble fade-in animation for chart scatter points - aparece por período */
+  @keyframes bubbleFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Moving background animations */
+  @keyframes moveAcross {
+    0% { transform: translateX(-100px) translateY(0px) rotate(0deg); }
+    25% { transform: translateX(50px) translateY(-20px) rotate(90deg); }
+    50% { transform: translateX(100px) translateY(10px) rotate(180deg); }
+    75% { transform: translateX(50px) translateY(-10px) rotate(270deg); }
+    100% { transform: translateX(-100px) translateY(0px) rotate(360deg); }
+  }
+
+  @keyframes moveVertical {
+    0% { transform: translateY(-50px) translateX(0px) scale(1); }
+    25% { transform: translateY(30px) translateX(20px) scale(1.1); }
+    50% { transform: translateY(80px) translateX(-10px) scale(1); }
+    75% { transform: translateY(20px) translateX(15px) scale(0.9); }
+    100% { transform: translateY(-50px) translateX(0px) scale(1); }
+  }
+
+  @keyframes moveDiagonal {
+    0% { transform: translate(-20px, -20px) rotate(0deg); }
+    25% { transform: translate(40px, 20px) rotate(180deg); }
+    50% { transform: translate(20px, 60px) rotate(360deg); }
+    75% { transform: translate(-10px, 30px) rotate(180deg); }
+    100% { transform: translate(-20px, -20px) rotate(0deg); }
+  }
+
+  @keyframes moveOrbit {
+    0% { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+    100% { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+  }
+
+  @keyframes flowingGlow {
+    0% { transform: translateX(-200px) scale(1) rotate(0deg); opacity: 0.2; }
+    50% { transform: translateX(200px) scale(1.2) rotate(180deg); opacity: 0.6; }
+    100% { transform: translateX(400px) scale(1) rotate(360deg); opacity: 0.2; }
+  }
+
+  .animate-move-across {
+    animation: moveAcross 15s ease-in-out infinite;
+  }
+
+  .animate-move-vertical {
+    animation: moveVertical 12s ease-in-out infinite;
+  }
+
+  .animate-move-diagonal {
+    animation: moveDiagonal 18s linear infinite;
+  }
+
+  .animate-move-orbit {
+    animation: moveOrbit 20s linear infinite;
+  }
+
+  .animate-flowing-glow {
+    animation: flowingGlow 25s ease-in-out infinite;
+  }
+  
+  /* (mesh gradient keyframes moved outside @layer - see end of file) */
+
+  /* Gradient shift animation for text */
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .animate-gradient-shift {
+    animation: gradient-shift 12s ease-in-out infinite;
+  }
+  
+  /* WhatsApp gradient animation */
+  @keyframes whatsapp-gradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  .animate-whatsapp-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(142, 70%, 48%),
+      hsl(142, 72%, 50%),
+      hsl(142, 70%, 48%)
+    );
+    background-size: 200% 100%;
+    animation: whatsapp-gradient 12s ease-in-out infinite;
+  }
+  /* Enhanced pulse glow for contact form */
+  @keyframes pulse-glow-enhanced {
+    0%, 100% { 
+      opacity: 0.25;
+      transform: scale(1);
+    }
+    50% { 
+      opacity: 0.4;
+      transform: scale(1.01);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow-enhanced 3s ease-in-out infinite;
+  }
+
+  /* Enhanced hover effects for structure section */
+  .group:hover .group-hover\:scale-102 {
+    transform: scale(1.02);
+  }
+  
+  /* Smooth scrollbar for thumbnails */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Custom focus styles */
+  .focus-visible\:ring-brand-wine:focus-visible {
+    ring-color: hsl(var(--brand-wine));
+  }
+
+  /* Smooth transitions */
+  * {
+    transition-property: color, background-color, border-color;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Gradiente animado para header WhatsApp */
+  .text-gradient-animated {
+    background: linear-gradient(
+      90deg,
+      #667eea 0%,
+      #764ba2 25%,
+      #f093fb 50%,
+      #4facfe 75%,
+      #00f2fe 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 3s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+
+  /* Animação de onda sonora para áudio tocando */
+  @keyframes audioWave {
+    0%, 100% {
+      transform: scaleY(0.5);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+
+  .audio-wave {
+    width: 3px;
+    height: 16px;
+    border-radius: 2px;
+    animation: audioWave 0.8s ease-in-out infinite;
+  }
+
+  .audio-wave-gradient {
+    background: linear-gradient(180deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.6) 100%);
+  }
+
+  .audio-wave-white {
+    background: linear-gradient(180deg, hsl(var(--primary-foreground)) 0%, hsl(var(--primary-foreground) / 0.7) 100%);
+  }
+
+  .audio-wave:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .audio-wave:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  /* Section spacing */
+  .section-padding {
+    @apply py-16 px-4;
+  }
+
+  /* Container max width */
+  .section-container {
+    @apply container mx-auto max-w-6xl;
+  }
+
+  /* Custom scrollbar for WhatsApp chat */
+  .whatsapp-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    background: transparent;
+  }
+
+  .whatsapp-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .whatsapp-scrollbar::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  .whatsapp-scrollbar::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  .whatsapp-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 2px;
+  }
+
+  .whatsapp-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+
+  /* Firefox */
+  .whatsapp-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary) / 0.3) transparent;
+  }
+
+  /* Scrollbar horizontal ultra fina para DateStrip */
+  .whatsapp-scrollbar-horizontal::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .whatsapp-scrollbar-horizontal::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .whatsapp-scrollbar-horizontal::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 2px;
+  }
+
+  .whatsapp-scrollbar-horizontal::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+
+  /* Firefox */
+  .whatsapp-scrollbar-horizontal {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary) / 0.3) transparent;
+  }
+
+  /* Hide scrollbars completely */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari, Opera */
+  }
+
+  /* Force native OS scrollbar - reset any custom styling */
+  .scrollbar-native {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  .scrollbar-native::-webkit-scrollbar {
+    width: revert;
+    height: revert;
+    background: revert;
+  }
+
+  .scrollbar-native::-webkit-scrollbar-thumb {
+    background: revert;
+    border-radius: revert;
+  }
+
+  .scrollbar-native::-webkit-scrollbar-track {
+    background: revert;
+  }
+
+  /* ============================================
+     SCROLLBAR PADRÃO DO SISTEMA
+     Classe: scrollbar-thin
+     Rosa, fina, elegante
+     ============================================ */
+
+  /* Scrollbar padrão - vertical */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 2px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 2px;
+    transition: background 0.2s ease;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* Firefox */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary) / 0.3) transparent;
+  }
+
+  /* Scrollbar padrão - horizontal */
+  .scrollbar-thin-x::-webkit-scrollbar {
+    height: 4px;
+    background: transparent;
+  }
+
+  .scrollbar-thin-x::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 2px;
+  }
+
+  .scrollbar-thin-x::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 2px;
+    transition: background 0.2s ease;
+  }
+
+  .scrollbar-thin-x::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+
+  /* Firefox */
+  .scrollbar-thin-x {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary) / 0.3) transparent;
+  }
+
+  /* Variante com cor do sistema (primary) - mesma cor */
+  .scrollbar-thin-primary::-webkit-scrollbar {
+    width: 4px;
+    background: transparent;
+  }
+
+  .scrollbar-thin-primary::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 2px;
+  }
+
+  .scrollbar-thin-primary::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 2px;
+    transition: background 0.2s ease;
+  }
+
+  .scrollbar-thin-primary::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+
+  /* Firefox */
+  .scrollbar-thin-primary {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary) / 0.3) transparent;
+  }
+
+  /* Scrollbar que só aparece no hover do container */
+  .scrollbar-on-hover::-webkit-scrollbar-thumb {
+    background: transparent;
+    transition: background 0.3s ease;
+  }
+
+  .scrollbar-on-hover:hover::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+  }
+
+  .scrollbar-on-hover:hover::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+
+  /* GLOBAL: Aplicar scrollbar padrão rosa em todos overflow-y-auto e overflow-y-scroll */
+  .overflow-y-auto,
+  .overflow-y-scroll,
+  .overflow-auto,
+  .overflow-scroll,
+  [class*="overflow-y-auto"],
+  [class*="overflow-auto"] {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--primary) / 0.3) transparent;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar,
+  .overflow-y-scroll::-webkit-scrollbar,
+  .overflow-auto::-webkit-scrollbar,
+  .overflow-scroll::-webkit-scrollbar,
+  [class*="overflow-y-auto"]::-webkit-scrollbar,
+  [class*="overflow-auto"]::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+    background: transparent;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-track,
+  .overflow-y-scroll::-webkit-scrollbar-track,
+  .overflow-auto::-webkit-scrollbar-track,
+  .overflow-scroll::-webkit-scrollbar-track,
+  [class*="overflow-y-auto"]::-webkit-scrollbar-track,
+  [class*="overflow-auto"]::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-thumb,
+  .overflow-y-scroll::-webkit-scrollbar-thumb,
+  .overflow-auto::-webkit-scrollbar-thumb,
+  .overflow-scroll::-webkit-scrollbar-thumb,
+  [class*="overflow-y-auto"]::-webkit-scrollbar-thumb,
+  [class*="overflow-auto"]::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 2px;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-thumb:hover,
+  .overflow-y-scroll::-webkit-scrollbar-thumb:hover,
+  .overflow-auto::-webkit-scrollbar-thumb:hover,
+  .overflow-scroll::-webkit-scrollbar-thumb:hover,
+  [class*="overflow-y-auto"]::-webkit-scrollbar-thumb:hover,
+  [class*="overflow-auto"]::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-corner,
+  .overflow-y-scroll::-webkit-scrollbar-corner,
+  .overflow-auto::-webkit-scrollbar-corner,
+  .overflow-scroll::-webkit-scrollbar-corner,
+  [class*="overflow-y-auto"]::-webkit-scrollbar-corner,
+  [class*="overflow-auto"]::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /* Força SelectContent Portals a renderizarem acima de Dialogs */
+  [data-radix-select-content] {
+    z-index: 200 !important;
+  }
+
+  /* Garante que Portals não sejam cortados por containers pais */
+  [data-radix-popper-content-wrapper] {
+    z-index: 200 !important;
+  }
+
+  /* Chat float button - animação ultra-lenta isolada de outras transições */
+  @keyframes ultra-slow-gradient {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 50% 50%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 50% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .chat-float-btn {
+    animation: ultra-slow-gradient 120s linear infinite !important;
+  }
+
+  /* Sound wave animation for audio recorder */
+  @keyframes soundWave {
+    0%, 100% {
+      transform: scaleY(0.3);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+
+  /* ============================================
+     SONNER TOAST - Close Button no canto superior direito
+     ============================================ */
+
+  /* Toast precisa ser relativo para o botão ser posicionado dentro */
+  [data-sonner-toast] {
+    position: relative !important;
+  }
+
+  /* Botão de fechar no canto superior direito DENTRO do toast */
+  [data-sonner-toast] [data-close-button] {
+    position: absolute !important;
+    top: 4px !important;
+    right: 4px !important;
+    left: auto !important;
+    transform: none !important;
+    border: none !important;
+    background: transparent !important;
+    color: hsl(var(--muted-foreground)) !important;
+    opacity: 0.6 !important;
+    padding: 2px !important;
+    width: 16px !important;
+    height: 16px !important;
+    border-radius: 4px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    transition: opacity 0.2s, background-color 0.2s !important;
+  }
+
+  [data-sonner-toast] [data-close-button]:hover {
+    opacity: 1 !important;
+    background: hsl(var(--muted)) !important;
+    color: hsl(var(--foreground)) !important;
+  }
+
+  /* Ícone X menor */
+  [data-sonner-toast] [data-close-button] svg {
+    width: 12px !important;
+    height: 12px !important;
+  }
+}
+
+/* Oriento Pro Theme - WhatsApp Override */
+/* Usa as mesmas cores do ORIENTO_COLORS: ilha=#1C1C1E, ilhaHover=#2C2C2E, ilhaBorda=#3A3A3C */
+.oriento-whatsapp-theme {
+  --background: 0 0% 11%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 11%;
+  --card-foreground: 0 0% 100%;
+  --popover: 0 0% 17%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 0 73% 72%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 17%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 17%;
+  --muted-foreground: 0 0% 56%;
+  --accent: 0 0% 17%;
+  --accent-foreground: 0 0% 100%;
+  --border: 0 0% 23%;
+  --input: 0 0% 17%;
+  --ring: 0 73% 72%;
+}
+
+/* Fundo usa cinza #1C1C1E (igual à Ilha) */
+.oriento-whatsapp-theme {
+  background-color: #1C1C1E !important;
+}
+
+.oriento-whatsapp-theme,
+.oriento-whatsapp-theme * {
+  border-color: #3A3A3C;
+}
+
+/* Cards e containers */
+.oriento-whatsapp-theme .bg-card,
+.oriento-whatsapp-theme .bg-background {
+  background-color: #1C1C1E !important;
+}
+
+.oriento-whatsapp-theme [class*="bg-white"] {
+  background-color: #2C2C2E !important;
+}
+
+.oriento-whatsapp-theme .bg-muted,
+.oriento-whatsapp-theme .bg-muted\/50 {
+  background-color: #2C2C2E !important;
+}
+
+/* Texto das mensagens recebidas (bolhas) - branco no modo noite */
+.oriento-whatsapp-theme .bg-muted.rounded-lg,
+.oriento-whatsapp-theme .bg-muted.rounded-lg *,
+.oriento-whatsapp-theme .bg-muted.rounded-lg p,
+.oriento-whatsapp-theme .bg-muted.rounded-lg span,
+.oriento-whatsapp-theme .bg-muted.rounded-lg div {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.oriento-whatsapp-theme .hover\:bg-muted:hover,
+.oriento-whatsapp-theme .hover\:bg-muted\/50:hover {
+  background-color: #3A3A3C !important;
+}
+
+/* Textos */
+.oriento-whatsapp-theme .text-foreground,
+.oriento-whatsapp-theme .text-card-foreground {
+  color: #FFFFFF !important;
+}
+
+.oriento-whatsapp-theme .text-muted-foreground {
+  color: #8E8E93 !important;
+}
+
+/* Inputs */
+.oriento-whatsapp-theme input,
+.oriento-whatsapp-theme textarea,
+.oriento-whatsapp-theme select {
+  background-color: #2C2C2E !important;
+  border-color: #3A3A3C !important;
+  color: #FFFFFF !important;
+}
+
+.oriento-whatsapp-theme input::placeholder,
+.oriento-whatsapp-theme textarea::placeholder {
+  color: #8E8E93 !important;
+}
+
+/* Bordas */
+.oriento-whatsapp-theme .border,
+.oriento-whatsapp-theme .border-b,
+.oriento-whatsapp-theme .border-t,
+.oriento-whatsapp-theme .border-l,
+.oriento-whatsapp-theme .border-r {
+  border-color: #3A3A3C !important;
+}
+
+/* Hover states */
+.oriento-whatsapp-theme .hover\:bg-accent:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Botão enviar com gradiente */
+.oriento-whatsapp-theme .bg-primary {
+  background: linear-gradient(135deg, #A78BFA, #7C3AED) !important;
+}
+
+/* Badge não lido */
+.oriento-whatsapp-theme .bg-primary.rounded-full {
+  background: linear-gradient(135deg, #A78BFA, #7C3AED) !important;
+}
+
+/* Mensagens enviadas - gradiente sutil */
+.oriento-whatsapp-theme [class*="bg-green-"] {
+  background: linear-gradient(135deg, rgba(249, 113, 113, 0.12), rgba(139, 92, 246, 0.12)) !important;
+  border: 1px solid rgba(249, 113, 113, 0.15) !important;
+}
+
+/* Texto das mensagens enviadas - branco no modo noite */
+.oriento-whatsapp-theme [class*="bg-green-"] *,
+.oriento-whatsapp-theme [class*="bg-green-"] p,
+.oriento-whatsapp-theme [class*="bg-green-"] span,
+.oriento-whatsapp-theme [class*="bg-green-"] div {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Título do Oceano - gradiente igual ao logo oriento */
+.oriento-whatsapp-theme h2.bg-gradient-to-r,
+.oriento-whatsapp-theme .oriento-oceano-titulo {
+  background: linear-gradient(90deg, #A78BFA, #8B5CF6, #7C3AED) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Nomes das conversas em branco */
+.oriento-whatsapp-theme .font-medium:not(.oriento-praia-titulo),
+.oriento-whatsapp-theme .font-semibold:not(.oriento-praia-titulo) {
+  color: #FFFFFF !important;
+}
+
+/* Título da Praia - preservar gradiente */
+.oriento-whatsapp-theme .oriento-praia-titulo,
+.oriento-whatsapp-theme h2.oriento-praia-titulo {
+  background: linear-gradient(90deg, #A78BFA, #8B5CF6, #7C3AED, #A78BFA) !important;
+  background-size: 300% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Scrollbar - Gradiente Oriento Pro */
+.oriento-whatsapp-theme ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.oriento-whatsapp-theme ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.oriento-whatsapp-theme ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #A78BFA, #8B5CF6, #7C3AED);
+  border-radius: 3px;
+}
+
+.oriento-whatsapp-theme ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FF8585, #D094FF, #9B6CFF);
+}
+
+/* ========== POPOVERS E DROPDOWNS - MODO NOITE (Global via body) ========== */
+/* Portals são renderizados no body, então usamos data-theme */
+body[data-theme="night"] [data-radix-popper-content-wrapper] > div,
+body[data-theme="night"] [role="menu"],
+body[data-theme="night"] [role="listbox"],
+body[data-theme="night"] [data-radix-menu-content],
+body[data-theme="night"] [data-radix-select-content],
+body[data-theme="night"] [data-radix-popover-content] {
+  background-color: #1C1C1E !important;
+  border-color: #3A3A3C !important;
+  color: #FFFFFF !important;
+}
+
+body[data-theme="night"] [role="menuitem"],
+body[data-theme="night"] [role="option"],
+body[data-theme="night"] [data-radix-collection-item] {
+  color: #FFFFFF !important;
+  background-color: transparent !important;
+}
+
+body[data-theme="night"] [role="menuitem"]:hover,
+body[data-theme="night"] [role="option"]:hover,
+body[data-theme="night"] [role="menuitem"][data-highlighted],
+body[data-theme="night"] [role="option"][data-highlighted],
+body[data-theme="night"] [role="menuitem"]:focus,
+body[data-theme="night"] [role="option"]:focus {
+  background-color: #2C2C2E !important;
+  color: #FFFFFF !important;
+}
+
+body[data-theme="night"] .bg-popover {
+  background-color: #1C1C1E !important;
+  border-color: #3A3A3C !important;
+}
+
+body[data-theme="night"] [data-radix-popper-content-wrapper] *:not(svg):not(path):not(.rounded-full) {
+  color: #FFFFFF !important;
+}
+
+/* Garantir que badges sempre tenham texto branco */
+body[data-theme="night"] [data-radix-popper-content-wrapper] .rounded-full {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+body[data-theme="night"] [data-radix-popper-content-wrapper] .text-muted-foreground {
+  color: #8E8E93 !important;
+}
+
+/* Badges/Contadores dentro de popovers - SEMPRE texto branco */
+body[data-theme="night"] [data-radix-popper-content-wrapper] .rounded-full,
+body[data-theme="night"] [data-radix-popper-content-wrapper] [class*="Badge"],
+body[data-theme="night"] [data-radix-popper-content-wrapper] .bg-primary,
+body[data-theme="night"] [data-radix-popper-content-wrapper] .bg-amber-500,
+body[data-theme="night"] [data-radix-popper-content-wrapper] .bg-yellow-500 {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Forçar fundo escuro no popover */
+body[data-theme="night"] [data-radix-popper-content-wrapper] > div > div {
+  background-color: #1C1C1E !important;
+}
+
+/* Dropdown items específicos */
+body[data-theme="night"] [data-radix-popper-content-wrapper] button,
+body[data-theme="night"] [data-radix-popper-content-wrapper] a {
+  color: #FFFFFF !important;
+}
+
+body[data-theme="night"] [data-radix-popper-content-wrapper] button:hover,
+body[data-theme="night"] [data-radix-popper-content-wrapper] a:hover {
+  background-color: #2C2C2E !important;
+}
+
+/* ========== ORIENTO PRO - MODO DIA ========== */
+/* Sobrescreve as cores quando a classe .oriento-dia está presente */
+
+.oriento-dia {
+  background-color: #F5F5F7 !important;
+}
+
+.oriento-dia .oriento-ilha {
+  /* background controlado inline pelo Ilha.tsx (vidro fosco) */
+  border-color: #E5E5E7 !important;
+}
+
+.oriento-dia .oriento-oceano {
+  /* background controlado inline pelo OrientoProLayoutWrapper (vidro fosco) */
+  border-color: #E5E5E7 !important;
+}
+
+/* ===== ORIENTO PRO — Cards opacos flutuantes ===== */
+
+/* Noite */
+.oriento-noite .bg-card {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.oriento-noite .oriento-oceano {
+  --border: 0 0% 30%;
+}
+
+.oriento-noite .oriento-oceano .bg-background {
+  background-color: transparent !important;
+}
+
+.oriento-noite .oriento-oceano .bg-muted {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Dia */
+.oriento-dia .oriento-oceano .bg-card {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.oriento-dia .oriento-oceano {
+  --border: 0 0% 80%;
+}
+
+.oriento-dia .oriento-oceano .bg-background {
+  background-color: transparent !important;
+}
+
+.oriento-dia .oriento-oceano .bg-muted {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+.oriento-dia .oriento-whatsapp-theme {
+  background-color: #FFFFFF !important;
+}
+
+.oriento-dia .oriento-whatsapp-theme,
+.oriento-dia .oriento-whatsapp-theme * {
+  border-color: #E5E5E7 !important;
+}
+
+.oriento-dia .oriento-whatsapp-theme .bg-card,
+.oriento-dia .oriento-whatsapp-theme .bg-background {
+  background-color: #FFFFFF !important;
+}
+
+/* Forçar fundo branco na área do WhatsApp no modo dia */
+.oriento-dia .oriento-whatsapp-theme {
+  background-color: #FFFFFF !important;
+}
+
+/* Containers principais - apenas filhos diretos */
+.oriento-dia .oriento-whatsapp-theme > div {
+  background-color: #FFFFFF !important;
+}
+
+/* ========== CONTINENTE (Área de Mensagens/Placeholder) - Branco no modo dia ========== */
+/* Área "Selecione uma conversa" e área de mensagens */
+.oriento-dia .oriento-whatsapp-theme .bg-muted\/20,
+.oriento-dia .oriento-whatsapp-theme [class*="bg-muted\/"] {
+  background-color: #FFFFFF !important;
+}
+
+/* Container de mensagens principal */
+.oriento-dia .oriento-whatsapp-theme .flex-1.items-center.justify-center {
+  background-color: #FFFFFF !important;
+}
+
+/* Backgrounds com opacidade - forçar branco */
+.oriento-dia .oriento-whatsapp-theme [class*="bg-background\/"],
+.oriento-dia .oriento-whatsapp-theme [class*="bg-card\/"] {
+  background-color: #FFFFFF !important;
+  backdrop-filter: none !important;
+}
+
+/* Header da Praia - remover bg-card/5 e backdrop-blur */
+.oriento-dia .oriento-whatsapp-theme .bg-card,
+.oriento-dia .oriento-whatsapp-theme .bg-card\/5 {
+  background-color: #FFFFFF !important;
+  backdrop-filter: none !important;
+}
+
+/* Lista de conversas container */
+.oriento-dia .oriento-whatsapp-theme .whatsapp-scrollbar {
+  background-color: #FFFFFF !important;
+}
+
+/* ========== FILTRO PRAIA (Contatos/Grupos) ========== */
+/* Modo Noite - botão inativo */
+.oriento-whatsapp-theme .oriento-filtro-inativo {
+  background-color: #2C2C2E !important;
+  color: #8E8E93 !important;
+}
+
+.oriento-whatsapp-theme .oriento-filtro-inativo:hover {
+  background-color: #3A3A3C !important;
+}
+
+/* Modo Dia - botão inativo */
+.oriento-dia .oriento-whatsapp-theme .oriento-filtro-inativo {
+  background-color: #F0F0F2 !important;
+  color: #86868B !important;
+}
+
+.oriento-dia .oriento-whatsapp-theme .oriento-filtro-inativo:hover {
+  background-color: #E5E5E7 !important;
+}
+
+/* Filtro ativo - texto branco em ambos os modos */
+.oriento-whatsapp-theme .oriento-filtro-ativo,
+.oriento-dia .oriento-whatsapp-theme .oriento-filtro-ativo {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Linha divisória do filtro */
+/* Modo Noite - escuro igual ao fundo */
+.oriento-whatsapp-theme .oriento-filtro-divisor {
+  background-color: #1C1C1E !important;
+}
+
+/* Modo Dia - branco */
+.oriento-dia .oriento-whatsapp-theme .oriento-filtro-divisor {
+  background-color: #FFFFFF !important;
+}
+
+/* Hover da lista de conversas - Modo Dia */
+/* Usando gradiente sutil do Oriento Pro para hover mais visível */
+.oriento-dia .oriento-whatsapp-theme .hover\:bg-accent:hover,
+.oriento-dia .oriento-whatsapp-theme .hover\:bg-accent\/50:hover {
+  background: linear-gradient(90deg, rgba(249, 113, 113, 0.08), rgba(139, 92, 246, 0.08)) !important;
+}
+
+.oriento-dia .oriento-whatsapp-theme .hover\:bg-muted:hover,
+.oriento-dia .oriento-whatsapp-theme .hover\:bg-muted\/50:hover {
+  background: linear-gradient(90deg, rgba(249, 113, 113, 0.1), rgba(139, 92, 246, 0.1)) !important;
+}
+
+/* Background muted estático - para item selecionado na lista */
+.oriento-dia .oriento-whatsapp-theme .bg-muted:not(.oriento-filtro-inativo):not(.rounded-2xl),
+.oriento-dia .oriento-whatsapp-theme .bg-muted\/50:not(.oriento-filtro-inativo):not(.rounded-2xl) {
+  background: linear-gradient(90deg, rgba(249, 113, 113, 0.12), rgba(139, 92, 246, 0.12)) !important;
+}
+
+/* Background accent */
+.oriento-dia .oriento-whatsapp-theme .bg-accent,
+.oriento-dia .oriento-whatsapp-theme .bg-accent\/50 {
+  background-color: #F5F5F7 !important;
+}
+
+/* Textos - Modo Dia */
+.oriento-dia .oriento-whatsapp-theme .text-foreground,
+.oriento-dia .oriento-whatsapp-theme .text-card-foreground {
+  color: #1D1D1F !important;
+}
+
+.oriento-dia .oriento-whatsapp-theme .text-muted-foreground {
+  color: #86868B !important;
+}
+
+/* Nomes das conversas - modo dia */
+.oriento-dia .oriento-whatsapp-theme .font-medium:not(.oriento-praia-titulo),
+.oriento-dia .oriento-whatsapp-theme .font-semibold:not(.oriento-praia-titulo) {
+  color: #1D1D1F !important;
+}
+
+/* Título da Praia - preservar gradiente no modo dia também */
+.oriento-dia .oriento-whatsapp-theme .oriento-praia-titulo,
+.oriento-dia .oriento-whatsapp-theme h2.oriento-praia-titulo {
+  background: linear-gradient(90deg, #A78BFA, #8B5CF6, #7C3AED, #A78BFA) !important;
+  background-size: 300% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Badges - número branco no modo dia */
+.oriento-dia .oriento-whatsapp-theme .rounded-full[class*="bg-"],
+.oriento-dia .oriento-whatsapp-theme span.rounded-full {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Inputs - Modo Dia */
+.oriento-dia .oriento-whatsapp-theme input,
+.oriento-dia .oriento-whatsapp-theme textarea,
+.oriento-dia .oriento-whatsapp-theme select {
+  background-color: #F0F0F2 !important;
+  border-color: #E5E5E7 !important;
+  color: #1D1D1F !important;
+}
+
+.oriento-dia .oriento-whatsapp-theme input::placeholder,
+.oriento-dia .oriento-whatsapp-theme textarea::placeholder {
+  color: #86868B !important;
+}
+
+/* Bordas - Modo Dia */
+.oriento-dia .oriento-whatsapp-theme .border,
+.oriento-dia .oriento-whatsapp-theme .border-b,
+.oriento-dia .oriento-whatsapp-theme .border-t,
+.oriento-dia .oriento-whatsapp-theme .border-l,
+.oriento-dia .oriento-whatsapp-theme .border-r {
+  border-color: #E5E5E7 !important;
+}
+
+/* ========== POPOVERS E DROPDOWNS - MODO DIA (Global via body) ========== */
+body[data-theme="day"] [data-radix-popper-content-wrapper] > div,
+body[data-theme="day"] [role="menu"],
+body[data-theme="day"] [role="listbox"],
+body[data-theme="day"] [data-radix-menu-content],
+body[data-theme="day"] [data-radix-select-content],
+body[data-theme="day"] [data-radix-popover-content] {
+  background-color: #FFFFFF !important;
+  border-color: #E5E5E7 !important;
+  color: #1D1D1F !important;
+}
+
+body[data-theme="day"] [role="menuitem"],
+body[data-theme="day"] [role="option"],
+body[data-theme="day"] [data-radix-collection-item] {
+  color: #1D1D1F !important;
+  background-color: transparent !important;
+}
+
+body[data-theme="day"] [role="menuitem"]:hover,
+body[data-theme="day"] [role="option"]:hover,
+body[data-theme="day"] [role="menuitem"][data-highlighted],
+body[data-theme="day"] [role="option"][data-highlighted],
+body[data-theme="day"] [role="menuitem"]:focus,
+body[data-theme="day"] [role="option"]:focus {
+  background-color: #F5F5F7 !important;
+  color: #1D1D1F !important;
+}
+
+body[data-theme="day"] .bg-popover {
+  background-color: #FFFFFF !important;
+  border-color: #E5E5E7 !important;
+}
+
+body[data-theme="day"] [data-radix-popper-content-wrapper] *:not(svg):not(path):not(.rounded-full) {
+  color: #1D1D1F !important;
+}
+
+/* Garantir que badges sempre tenham texto branco */
+body[data-theme="day"] [data-radix-popper-content-wrapper] .rounded-full {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+body[data-theme="day"] [data-radix-popper-content-wrapper] .text-muted-foreground {
+  color: #86868B !important;
+}
+
+/* Badges/Contadores dentro de popovers - SEMPRE texto branco (fundo colorido) */
+body[data-theme="day"] [data-radix-popper-content-wrapper] .rounded-full,
+body[data-theme="day"] [data-radix-popper-content-wrapper] [class*="Badge"],
+body[data-theme="day"] [data-radix-popper-content-wrapper] .bg-primary,
+body[data-theme="day"] [data-radix-popper-content-wrapper] .bg-amber-500,
+body[data-theme="day"] [data-radix-popper-content-wrapper] .bg-yellow-500 {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Mensagens enviadas - Modo Dia */
+.oriento-dia .oriento-whatsapp-theme [class*="bg-green-"] {
+  background: linear-gradient(135deg, rgba(249, 113, 113, 0.08), rgba(139, 92, 246, 0.08)) !important;
+  border: 1px solid rgba(249, 113, 113, 0.12) !important;
+}
+
+/* Texto das mensagens enviadas - escuro no modo dia */
+.oriento-dia .oriento-whatsapp-theme [class*="bg-green-"] *,
+.oriento-dia .oriento-whatsapp-theme [class*="bg-green-"] p,
+.oriento-dia .oriento-whatsapp-theme [class*="bg-green-"] span,
+.oriento-dia .oriento-whatsapp-theme [class*="bg-green-"] div {
+  color: #1D1D1F !important;
+  -webkit-text-fill-color: #1D1D1F !important;
+}
+
+/* ========== CONTINENTE (Área de Mensagens) - Corrigir fundos ========== */
+/* Mensagens recebidas (balões) - fundo cinza claro no modo dia */
+.oriento-dia .oriento-whatsapp-theme .bg-muted.rounded-lg {
+  background-color: #F0F0F2 !important;
+}
+
+/* Texto das mensagens recebidas - escuro no modo dia */
+.oriento-dia .oriento-whatsapp-theme .bg-muted.rounded-lg,
+.oriento-dia .oriento-whatsapp-theme .bg-muted.rounded-lg *,
+.oriento-dia .oriento-whatsapp-theme .bg-muted.rounded-lg p,
+.oriento-dia .oriento-whatsapp-theme .bg-muted.rounded-lg span,
+.oriento-dia .oriento-whatsapp-theme .bg-muted.rounded-lg div {
+  color: #1D1D1F !important;
+  -webkit-text-fill-color: #1D1D1F !important;
+}
+
+/* Scrollbar - Modo Dia (mesmo gradiente, levemente mais claro) */
+.oriento-dia .oriento-whatsapp-theme ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #A78BFA, #8B5CF6, #7C3AED);
+  opacity: 0.8;
+}
+
+.oriento-dia .oriento-whatsapp-theme ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FF8585, #D094FF, #9B6CFF);
+}
+
+/* Oriento Pro Animations */
+@keyframes oriento-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-oriento-gradient {
+  animation: oriento-gradient 8s ease-in-out infinite;
+}
+
+/* Título Oriento Pro - cor primária Roxo Oriento */
+.oriento-praia-titulo-static {
+  font-family: 'Aldrich', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.3px;
+  color: #8B5CF6;
+}
+
+/* Adaptação dia/noite - modo dia usa tom mais escuro para contraste */
+.oriento-dia .oriento-praia-titulo-static {
+  color: #7C3AED;
+}
+
+/* Cards e containers Oriento Pro */
+.oriento-card {
+  background-color: transparent;
+  border: 1px solid #3A3A3C;
+  border-radius: 16px;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.oriento-dia .oriento-card {
+  background-color: transparent;
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Texto muted Oriento Pro */
+.oriento-text-muted {
+  color: #8E8E93;
+}
+
+.oriento-dia .oriento-text-muted {
+  color: #86868B;
+}
+
+/* Texto principal Oriento Pro */
+.oriento-text {
+  color: #FFFFFF;
+}
+
+.oriento-dia .oriento-text {
+  color: #1D1D1F;
+}
+
+/* Bordas Oriento Pro */
+.oriento-border {
+  border-color: #3A3A3C;
+}
+
+.oriento-dia .oriento-border {
+  border-color: #E5E5E7;
+}
+
+/* Backgrounds Oriento Pro */
+.oriento-bg-ilha {
+  background-color: transparent;
+  transition: background-color 150ms ease-out;
+}
+
+.oriento-dia .oriento-bg-ilha {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.oriento-bg-hover {
+  background-color: #2C2C2E;
+}
+
+.oriento-dia .oriento-bg-hover {
+  background-color: #F0F0F2;
+}
+
+/* ============================================
+   TRANSIÇÕES DIA/NOITE - ORIENTO PRO (RÁPIDA)
+   ============================================ */
+
+/* Transição rápida e responsiva */
+:root {
+  --oriento-ease: ease-out;
+  --oriento-duration: 150ms;
+}
+
+/* Todos os containers - transição instantânea */
+.oriento-dia,
+.oriento-noite,
+.oriento-ilha,
+.oriento-oceano {
+  transition:
+    background-color var(--oriento-duration) var(--oriento-ease),
+    border-color var(--oriento-duration) var(--oriento-ease);
+}
+
+/* Texto e ícones - transição rápida */
+.oriento-dia *,
+.oriento-noite * {
+  transition: color var(--oriento-duration) var(--oriento-ease) !important;
+}
+
+/* TabsPadrao - Oriento Pro - cor roxo para tabs ativas */
+/* Especificidade alta para vencer body[data-theme="night"] [data-radix-collection-item] */
+body [data-oriento="true"][data-state="active"] {
+  background-color: #8B5CF6 !important;
+  color: white !important;
+}
+
+body [data-oriento="true"]:hover:not([data-state="active"]) {
+  background-color: rgba(139, 92, 246, 0.1) !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.3s ease-out forwards;
+  opacity: 0;
+}
+
+/* ========== MESH GRADIENT KEYFRAMES (Oriento Pro) ========== */
+/* Devem ficar FORA de @layer para funcionar corretamente */
+
+/* Maré — movimento amplo e fluido, blobs percorrem a tela inteira */
+@keyframes meshTide {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  10% {
+    transform: translate(-200px, 150px) scale(1.06);
+  }
+  20% {
+    transform: translate(-500px, 350px) scale(1.1);
+  }
+  30% {
+    transform: translate(-400px, 550px) scale(1.05);
+  }
+  40% {
+    transform: translate(-100px, 650px) scale(0.98);
+  }
+  50% {
+    transform: translate(200px, 500px) scale(0.94);
+  }
+  60% {
+    transform: translate(350px, 300px) scale(0.97);
+  }
+  70% {
+    transform: translate(300px, 100px) scale(1.02);
+  }
+  80% {
+    transform: translate(150px, -100px) scale(1.06);
+  }
+  90% {
+    transform: translate(50px, -50px) scale(1.03);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes meshTideReverse {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  10% {
+    transform: translate(200px, -150px) scale(0.96);
+  }
+  20% {
+    transform: translate(500px, -350px) scale(0.92);
+  }
+  30% {
+    transform: translate(450px, -150px) scale(0.95);
+  }
+  40% {
+    transform: translate(250px, 150px) scale(1.02);
+  }
+  50% {
+    transform: translate(0px, 400px) scale(1.08);
+  }
+  60% {
+    transform: translate(-300px, 350px) scale(1.1);
+  }
+  70% {
+    transform: translate(-500px, 150px) scale(1.05);
+  }
+  80% {
+    transform: translate(-350px, -100px) scale(1.0);
+  }
+  90% {
+    transform: translate(-120px, -50px) scale(0.98);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes meshRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

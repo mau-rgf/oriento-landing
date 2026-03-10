@@ -1,0 +1,50 @@
+{
+  "header_white": "See what Oriento discovers. ",
+  "header_gray": "Real example: dental clinic.",
+  "industry_label": "Dentistry",
+  "aria_prev": "Previous card",
+  "aria_next": "Next card",
+  "aria_go_to": "Go to card",
+
+  "card0_title": "Real Revenue",
+  "card0_discovery": "23% of revenue is tied up in overdue installments",
+  "card0_stat0_label": "Avg ticket",
+  "card0_stat0_value": "R$ 4.2k",
+  "card0_stat1_label": "Collection rate",
+  "card0_stat1_value": "77%",
+
+  "card1_title": "Patient Funnel",
+  "card1_discovery": "Out of every 100 leads, only 18 become patients",
+  "card1_stat0_label": "Conversion rate",
+  "card1_stat0_value": "18%",
+  "card1_stat1_label": "Cost/lead",
+  "card1_stat1_value": "R$ 47",
+
+  "card2_title": "Cost X-Ray",
+  "card2_discovery": "Lab and supplies consume 42% of revenue — silently",
+  "card2_stat0_label": "Fixed cost",
+  "card2_stat0_value": "58%",
+  "card2_stat1_label": "Net margin",
+  "card2_stat1_value": "31%",
+
+  "card3_title": "Top Sellers",
+  "card3_discovery": "The gap between your best and worst evaluator can be 3x",
+  "card3_stat0_label": "Best rate",
+  "card3_stat0_value": "45%",
+  "card3_stat1_label": "Worst rate",
+  "card3_stat1_value": "15%",
+
+  "card4_title": "Hidden Delinquency",
+  "card4_discovery": "R$ 28k stuck in overdue installments — and growing",
+  "card4_stat0_label": "Overdue amount",
+  "card4_stat0_value": "R$ 28k",
+  "card4_stat1_label": "Installments",
+  "card4_stat1_value": "43",
+
+  "chart_funnel_leads": "Leads",
+  "chart_funnel_responded": "Responded",
+  "chart_funnel_scheduled": "Scheduled",
+  "chart_funnel_attended": "Attended",
+  "chart_funnel_closed": "Closed",
+  "chart_costs_label": "Costs"
+}

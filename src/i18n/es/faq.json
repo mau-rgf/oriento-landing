@@ -1,0 +1,26 @@
+{
+  "section_title": "faq",
+  "q0": "¿En cuánto tiempo veo retorno?",
+  "a0": "La mayoría de nuestros clientes identifica oportunidades significativas ya en los primeros 90 días. Esto sucede porque nuestra IA analiza todo el historial disponible desde el primer momento — no es necesario acumular datos nuevos. En promedio, las empresas identifican entre 15% y 30% de costos innecesarios que pasaban desapercibidos, además de oportunidades de optimización de ingresos. La inversión en Oriento suele pagarse sola en el primer mes de uso.",
+  "q1": "¿Necesito tener equipo de tecnología?",
+  "a1": "No. Oriento fue diseñada para empresarios que no tienen — y no necesitan tener — equipo técnico. Nosotros nos encargamos de toda la conexión, importación y organización de los datos. Solo necesitas darnos acceso a tus fuentes de datos (planillas, sistemas, extractos) y nosotros hacemos el resto. La interfaz es simple: un dashboard visual y un asistente por WhatsApp que responde en lenguaje natural.",
+  "q2": "¿Cómo funciona el WhatsApp?",
+  "a2": "Después de la activación, recibes acceso a un asistente de IA vía WhatsApp que conoce todos los datos de tu empresa. Solo envía una pregunta — como \"¿cuánto facturé este mes?\" o \"¿qué costos puedo recortar?\" — y la IA responde en segundos con datos precisos y actualizados. Funciona 24 horas al día, 7 días a la semana. Es como tener un analista de datos dedicado en tu bolsillo.",
+  "q3": "¿Mis datos están seguros?",
+  "a3": "Absolutamente. Utilizamos encriptación de punta a punta e infraestructura en la nube con certificación SOC 2. Tus datos están aislados y nunca se comparten con otros clientes. Seguimos las directrices de protección de datos y puedes solicitar la eliminación completa de tus datos en cualquier momento. Nuestra prioridad es que tengas total control sobre tu información.",
+  "q4": "¿Qué son los créditos de IA?",
+  "a4": "Los créditos de IA representan la cantidad de interacciones que puedes hacer con nuestra inteligencia artificial por mes. Cada pregunta por WhatsApp, cada análisis solicitado y cada informe generado consume créditos. El plan Starter incluye 2.400 créditos/mes (suficiente para ~80 preguntas por día), mientras que el Pro incluye 4.800 créditos/mes. Los créditos no utilizados no se acumulan para el mes siguiente.",
+  "q5": "¿Puedo cancelar en cualquier momento?",
+  "a5": "Sí. No hay fidelidad mínima en los planes mensuales. Puedes cancelar en cualquier momento y tendrás acceso hasta el final del período ya pagado. En el plan anual, la cancelación puede hacerse en cualquier momento, pero el valor restante no se reembolsa — por eso el descuento del 15%. Después de la cancelación, tus datos quedan disponibles para descarga por 30 días.",
+  "q6": "¿Cuál es la diferencia entre Oriento y contratar un analista?",
+  "a6": "Un analista de datos junior cuesta entre $1,000 y $1,600/mes (salario + cargas), trabaja en horario comercial, tiene sesgos personales y necesita semanas para entregar un análisis completo. Oriento cuesta desde $500/mes, funciona 24h, analiza sin sesgo humano y entrega respuestas en segundos. Además, nuestra IA mejora continuamente y nunca necesita vacaciones, capacitación ni período de adaptación.",
+  "q7": "¿Qué tipos de empresa pueden usar Oriento?",
+  "a7": "Oriento atiende pequeñas y medianas empresas de cualquier segmento — clínicas, oficinas, redes de retail, e-commerces, restaurantes, consultorías y más. Si tu empresa tiene datos financieros, ventas y costos que necesitan ser analizados, Oriento puede ayudar. Nuestros clientes facturan entre $100 mil y $10 millones por año.",
+
+  "section_subtitle": "Todo lo que necesitas saber antes de empezar",
+  "category_product": "Sobre el producto",
+  "category_pricing": "Precios y planes",
+  "cta_title": "¿Aún tienes dudas?",
+  "cta_description": "Habla con nuestro equipo y resuelve todas tus dudas antes de comenzar.",
+  "cta_button": "Conversar por WhatsApp"
+}

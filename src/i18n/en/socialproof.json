@@ -1,0 +1,13 @@
+{
+  "metric_1_static_text": "∞",
+  "metric_1_label": "unlimited questions about your business",
+  "metric_1_detail": "Ask whatever you want, as many times as you want. Oriento answers about finances, sales, leads and operations with no limits.",
+  "metric_2_suffix": "min",
+  "metric_2_label": "to get any answer",
+  "metric_2_detail": "From question to insight in under 3 minutes. No waiting for reports, no opening spreadsheets.",
+  "metric_3_static_text": "Zero",
+  "metric_3_label": "technical knowledge required",
+  "metric_3_detail": "Ask in plain English, via WhatsApp. No complicated dashboards, no SQL, no training.",
+  "metric_4_label": "platform, all the data",
+  "metric_4_detail": "Connect all your sources in one place. Excel, ERP, databases — everything centralized."
+}

@@ -1,0 +1,26 @@
+{
+  "section_title": "faq",
+  "q0": "How soon will I see results?",
+  "a0": "Most of our clients identify significant opportunities within the first 90 days. This is because our AI analyzes all available history from day one — no need to accumulate new data. On average, companies identify between 15% and 30% of unnecessary costs that were going unnoticed, along with revenue optimization opportunities. The investment in Oriento typically pays for itself in the very first month of use.",
+  "q1": "Do I need a tech team?",
+  "a1": "No. Oriento was designed for business owners who don't have — and don't need — a technical team. We handle all the data connection, import, and organization. You just need to give us access to your data sources (spreadsheets, systems, statements) and we do the rest. The interface is simple: a visual dashboard and a WhatsApp assistant that responds in natural language.",
+  "q2": "How does WhatsApp work?",
+  "a2": "After activation, you get access to an AI assistant via WhatsApp that knows all your company's data. Just send a question — like \"how much did I bill this month?\" or \"what costs can I cut?\" — and the AI responds in seconds with accurate, up-to-date data. It works 24 hours a day, 7 days a week. It's like having a dedicated data analyst in your pocket.",
+  "q3": "Is my data secure?",
+  "a3": "Absolutely. We use end-to-end encryption and cloud infrastructure with SOC 2 certification. Your data is isolated and never shared with other clients. We follow GDPR guidelines and you can request complete deletion of your data at any time. Our priority is that you have total control over your information.",
+  "q4": "What are AI credits?",
+  "a4": "AI credits represent the number of interactions you can have with our artificial intelligence per month. Each WhatsApp question, each analysis requested, and each report generated consumes credits. The Starter plan includes 2,400 credits/month (enough for ~80 questions per day), while the Pro plan includes 4,800 credits/month. Unused credits do not roll over to the next month.",
+  "q5": "Can I cancel at any time?",
+  "a5": "Yes. There is no minimum commitment on monthly plans. You can cancel at any time and will have access until the end of the already paid period. On the annual plan, cancellation can be done at any time, but the remaining balance is not refunded — hence the 15% discount. After cancellation, your data remains available for download for 30 days.",
+  "q6": "What's the difference between Oriento and hiring an analyst?",
+  "a6": "A junior data analyst costs between $1,200 and $2,000/month (salary + benefits), works business hours, has personal biases, and needs weeks to deliver a complete analysis. Oriento starts at $500/month, works 24/7, analyzes without human bias, and delivers answers in seconds. Additionally, our AI continuously improves and never needs vacation, training, or an onboarding period.",
+  "q7": "What types of businesses can use Oriento?",
+  "a7": "Oriento serves small and medium businesses across any industry — clinics, offices, retail chains, e-commerces, restaurants, consulting firms, and more. If your company has financial data, sales, and costs that need to be analyzed, Oriento can help. Our clients generate between $100K and $10M in annual revenue.",
+
+  "section_subtitle": "Everything you need to know before getting started",
+  "category_product": "About the product",
+  "category_pricing": "Pricing and plans",
+  "cta_title": "Still have questions?",
+  "cta_description": "Talk to our team and get all your questions answered before you start.",
+  "cta_button": "Chat on WhatsApp"
+}

@@ -1,0 +1,50 @@
+{
+  "header_white": "Veja o que a Oriento descobre. ",
+  "header_gray": "Exemplo real: clinica odontologica.",
+  "industry_label": "Odontologia",
+  "aria_prev": "Carta anterior",
+  "aria_next": "Proxima carta",
+  "aria_go_to": "Ir para carta",
+
+  "card0_title": "Faturamento Real",
+  "card0_discovery": "23% do faturamento esta preso em parcelas atrasadas",
+  "card0_stat0_label": "Ticket medio",
+  "card0_stat0_value": "R$ 4.2k",
+  "card0_stat1_label": "Recebimento",
+  "card0_stat1_value": "77%",
+
+  "card1_title": "Funil de Pacientes",
+  "card1_discovery": "De cada 100 leads, apenas 18 viram pacientes",
+  "card1_stat0_label": "Taxa conversao",
+  "card1_stat0_value": "18%",
+  "card1_stat1_label": "Custo/lead",
+  "card1_stat1_value": "R$ 47",
+
+  "card2_title": "Raio-X dos Custos",
+  "card2_discovery": "Laboratorio e insumos consomem 42% do faturamento — silenciosamente",
+  "card2_stat0_label": "Custo fixo",
+  "card2_stat0_value": "58%",
+  "card2_stat1_label": "Margem liquida",
+  "card2_stat1_value": "31%",
+
+  "card3_title": "Quem Vende Mais",
+  "card3_discovery": "A diferenca entre seu melhor e pior avaliador pode ser de 3x",
+  "card3_stat0_label": "Melhor taxa",
+  "card3_stat0_value": "45%",
+  "card3_stat1_label": "Pior taxa",
+  "card3_stat1_value": "15%",
+
+  "card4_title": "Inadimplencia Oculta",
+  "card4_discovery": "R$ 28 mil parados em parcelas vencidas — e crescendo",
+  "card4_stat0_label": "Valor em atraso",
+  "card4_stat0_value": "R$ 28k",
+  "card4_stat1_label": "Parcelas",
+  "card4_stat1_value": "43",
+
+  "chart_funnel_leads": "Leads",
+  "chart_funnel_responded": "Respondidos",
+  "chart_funnel_scheduled": "Agendados",
+  "chart_funnel_attended": "Compareceram",
+  "chart_funnel_closed": "Fecharam",
+  "chart_costs_label": "Custos"
+}

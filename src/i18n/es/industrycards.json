@@ -1,0 +1,50 @@
+{
+  "header_white": "Mira lo que Oriento descubre. ",
+  "header_gray": "Ejemplo real: clinica odontologica.",
+  "industry_label": "Odontologia",
+  "aria_prev": "Carta anterior",
+  "aria_next": "Siguiente carta",
+  "aria_go_to": "Ir a carta",
+
+  "card0_title": "Facturacion Real",
+  "card0_discovery": "23% de la facturacion esta retenida en cuotas atrasadas",
+  "card0_stat0_label": "Ticket promedio",
+  "card0_stat0_value": "R$ 4.2k",
+  "card0_stat1_label": "Cobranza",
+  "card0_stat1_value": "77%",
+
+  "card1_title": "Embudo de Pacientes",
+  "card1_discovery": "De cada 100 leads, solo 18 se convierten en pacientes",
+  "card1_stat0_label": "Tasa de conversion",
+  "card1_stat0_value": "18%",
+  "card1_stat1_label": "Costo/lead",
+  "card1_stat1_value": "R$ 47",
+
+  "card2_title": "Radiografia de Costos",
+  "card2_discovery": "Laboratorio e insumos consumen 42% de la facturacion — silenciosamente",
+  "card2_stat0_label": "Costo fijo",
+  "card2_stat0_value": "58%",
+  "card2_stat1_label": "Margen neto",
+  "card2_stat1_value": "31%",
+
+  "card3_title": "Quien Vende Mas",
+  "card3_discovery": "La diferencia entre su mejor y peor evaluador puede ser de 3x",
+  "card3_stat0_label": "Mejor tasa",
+  "card3_stat0_value": "45%",
+  "card3_stat1_label": "Peor tasa",
+  "card3_stat1_value": "15%",
+
+  "card4_title": "Morosidad Oculta",
+  "card4_discovery": "R$ 28 mil estancados en cuotas vencidas — y creciendo",
+  "card4_stat0_label": "Monto atrasado",
+  "card4_stat0_value": "R$ 28k",
+  "card4_stat1_label": "Cuotas",
+  "card4_stat1_value": "43",
+
+  "chart_funnel_leads": "Leads",
+  "chart_funnel_responded": "Respondidos",
+  "chart_funnel_scheduled": "Agendados",
+  "chart_funnel_attended": "Asistieron",
+  "chart_funnel_closed": "Cerraron",
+  "chart_costs_label": "Costos"
+}

@@ -1,0 +1,13 @@
+{
+  "metric_1_static_text": "∞",
+  "metric_1_label": "preguntas ilimitadas sobre tu negocio",
+  "metric_1_detail": "Pregunta lo que quieras, cuantas veces quieras. Oriento responde sobre finanzas, ventas, leads y operación sin límite.",
+  "metric_2_suffix": "min",
+  "metric_2_label": "para tener cualquier respuesta",
+  "metric_2_detail": "De la pregunta al insight en menos de 3 minutos. Sin esperar reportes, sin abrir planillas.",
+  "metric_3_static_text": "Cero",
+  "metric_3_label": "conocimiento técnico necesario",
+  "metric_3_detail": "Pregunta en español, por WhatsApp. Sin dashboards complicados, sin SQL, sin capacitación.",
+  "metric_4_label": "plataforma, todos los datos",
+  "metric_4_detail": "Conecta todas tus fuentes en un solo lugar. Excel, ERP, base de datos — todo centralizado."
+}

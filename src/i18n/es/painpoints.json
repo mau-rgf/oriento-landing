@@ -1,0 +1,16 @@
+{
+  "header_white": "¿Cuántas decisiones tomaste a ciegas esta semana? ",
+  "header_gray": "Tus datos ya tenían la respuesta. Solo no podías preguntar.",
+  "card_1_tag": "Datos Unificados",
+  "card_1_title": "Todos tus datos en un solo lugar.",
+  "card_2_tag": "IA Conversacional",
+  "card_2_title": "Pregunta. La respuesta llega en segundos.",
+  "card_3_tag": "Decisiones Inteligentes",
+  "card_3_title": "Deja de decidir por intuición.",
+  "card_4_tag": "Costos Invisibles",
+  "card_4_title": "Descubre dónde se escapa tu dinero.",
+  "card_5_tag": "Resultados Reales",
+  "card_5_title": "Insights que se convierten en acción.",
+  "aria_prev": "Anterior",
+  "aria_next": "Siguiente"
+}
